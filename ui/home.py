@@ -75,7 +75,7 @@ def photo_hero(path):
                 f"rgba(0,0,0,.55)), url('data:image/jpeg;base64,{theme.img_b64(img, 80)}'); }}</style>",
                 unsafe_allow_html=True)
     with st.container(key="herophoto"):
-    st.markdown(TRUST, unsafe_allow_html=True)
+        st.markdown(TRUST, unsafe_allow_html=True)
     st.markdown('<div class="photo-credit">verdanti.ai AI-generated landscape design · '
                 'The Lakes HOA, Mountain View</div>', unsafe_allow_html=True)
 
