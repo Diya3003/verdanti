@@ -254,8 +254,9 @@ def design_progress(ar):
 def plant_table(rows):
     h = ["<table class='plants'><tr><th>Plant</th><th>Qty</th><th>Where</th><th>Coverage</th><th>Water</th><th>Rebate</th></tr>"]
     for r in rows:
+        flats = f"<br><span class='muted'>{r['flats']} flats</span>" if r.get("flats") else ""
         h.append(f"<tr><td><i>{r['botanical']}</i><br><span class='muted'>{r['common']}"
-                 f"{' · CA native' if r['native_ca'] else ''}</span></td><td data-l='Qty'>{r['count']}</td>"
+                 f"{' · CA native' if r['native_ca'] else ''}</span></td><td data-l='Qty'>{r.get('plants', r['count'])}{flats}</td>"
                  f"<td class='muted' data-l='Where'>{r.get('placement', '')}</td><td data-l='Coverage'>{r['coverage_total']:.0f} sq ft</td>"
                  f"<td data-l='Water'>{r['water']}</td><td>{theme.badge(r['rebate_status'])}</td></tr>")
     st.markdown("".join(h) + "</table>", unsafe_allow_html=True)
