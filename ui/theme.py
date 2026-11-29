@@ -102,6 +102,11 @@ button[data-testid="stBaseButton-tertiary"] {{ border: none !important; backgrou
 .st-key-nav [data-testid="stColumn"]:first-child [data-testid="stMarkdownContainer"] p {{ margin: 0 !important; }}
 .brand small {{ font-family: 'JetBrains Mono', monospace; font-size: .58rem; letter-spacing: .12em; line-height: 1;
   color: {CLAY}; border: 1px solid {CLAY}; border-radius: 99px; padding: 4px 7px 3px; }}
+.brand-wrap {{ display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }}
+.gold-tag {{ font-family: 'Fraunces', serif; font-style: italic; font-size: .82rem; font-weight: 500;
+  letter-spacing: .01em; line-height: 1; white-space: nowrap; color: #A9821F;
+  background: linear-gradient(90deg, #A9821F, #D4AF37 55%, #A9821F); -webkit-background-clip: text;
+  background-clip: text; -webkit-text-fill-color: transparent; }}
 
 /* ── hero ── */
 .st-key-hero {{ background: {FOREST} {GRAIN}; border-radius: 28px; padding: 3.4rem 3rem 3rem;
@@ -318,10 +323,11 @@ def brand() -> str:
         p = root / f"logo.{ext}"
         if p.exists():
             import base64
-            return (f'<div class="brand"><img alt="verdanti.ai" src="data:{mime};base64,'
-                    f'{base64.b64encode(p.read_bytes()).decode()}"><small>BETA</small></div>')
-    return '<div class="brand"><span class="wm">verdanti.ai</span><small>BETA</small></div>'
-
+            return (f'<div class="brand-wrap"><div class="brand"><img alt="verdanti.ai" src="data:{mime};base64,'
+        f'{base64.b64encode(p.read_bytes()).decode()}"><small>BETA</small></div>'
+        f'<div class="gold-tag">A Girl Scout Gold Award Project</div></div>')
+    return ('<div class="brand-wrap"><div class="brand"><span class="wm">verdanti.ai</span><small>BETA</small></div>'
+            '<div class="gold-tag">A Girl Scout Gold Award Project</div></div>')
 
 def inject():
     st.markdown(CSS, unsafe_allow_html=True)
