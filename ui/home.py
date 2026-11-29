@@ -199,7 +199,7 @@ def webinar():
             try:
                 _send_webinar_email(first, email)
                 st.success(f"Thanks, {first}! Check your inbox for a confirmation. "
-                           "We'll send the invite once the date is set.")
+                           "I'll send the invite once the date is set.")
             except Exception:
                 st.error("Sorry, we couldn't sign you up right now. Please try again later.")
 
