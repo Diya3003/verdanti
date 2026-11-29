@@ -168,16 +168,16 @@ def _send_webinar_email(first, email):
     if not sender or not pw:
         raise RuntimeError("not configured")
     msg = EmailMessage()
-    msg["Subject"] = "You're signed up for the verdanti.ai webinar"
-    msg["From"] = f"verdanti.ai <{sender}>"
+    msg["Subject"] = "You're signed up for the Verdanti AI webinar"
+    msg["From"] = f"Verdanti AI <{sender}>"
     msg["To"] = email
     msg["Bcc"] = sender                      # every sign-up also lands in your inbox
     msg.set_content(f"Hi {first},\n\n"
-                    "Thanks for signing up for the verdanti.ai webinar. I'll send you an invite "
-                    "once the webinar date is set.\n\n"
-                    "Best,\nDiya\n\n"
-                    "verdanti.ai · A Girl Scout Gold Award Project\n"
-                    "https://verdantiai.streamlit.app\n")
+                    "Thanks for signing up for the Verdanti AI webinar. I'm Diya, a Girl Scout building "
+                    "Verdanti AI for my Gold Award to help Santa Clara County homeowners and HOAs replace "
+                    "lawns with water-wise gardens. I'll send you an invite once the webinar date is set.\n\n"
+                    "Best,\nDiya\n"
+                    "Verdanti AI, a Girl Scout Gold Award Project\n")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=20) as s:
         s.login(sender, pw.replace(" ", ""))
         s.send_message(msg)
