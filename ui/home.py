@@ -44,7 +44,7 @@ TRUST = ('<div class="trust"><div class="t">' + SHIELD + 'Complies with</div><di
          '<span>AB 1572</span><span>CIMIS climate data</span></div></div>')
 HOME_CSS = """<style>
 .aud-banner { background: #2E5A43; color: #F4F1EA !important; text-align: center; font-size: 1.25rem; font-weight: 600; letter-spacing: .01em; padding: .5rem 1rem; border-radius: 12px; margin: 0 0 1.6rem; }
-.trust .t { display: inline-flex; align-items: center; gap: .5rem; }
+.trust .t { display: flex; align-items: center; justify-content: center; gap: .45rem; }
 .trust .shield { width: 1.7rem; height: 1.7rem; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
 .roadmap .rm-t { font-family: 'Inter', system-ui, sans-serif !important; font-size: 1.2rem !important; line-height: 1.5 !important; }
 .countdown { font-size: 1.05rem !important; }
@@ -53,13 +53,14 @@ HOME_CSS = """<style>
 .hero-title em { font-style: normal !important; color: #2E5A43 !important; }
 .hero-sub { font-size: 1.2rem !important; line-height: 1.6 !important; color: #4E5348 !important; text-align: center; max-width: 60rem; margin: 1.4rem auto .4rem !important; }
 .st-key-herophoto { position: relative; min-height: 460px !important; }
-.st-key-herophoto .trust { position: absolute; right: 2rem; bottom: 2rem; margin: 0; text-align: right; max-width: 34%; }
-.st-key-herophoto .trust .t { color: rgba(255,255,255,.85); }
-.st-key-herophoto .trust .row { justify-content: flex-end; gap: .3rem 1.4rem; font-size: 1.05rem;
-  color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+.st-key-herophoto .trust { position: absolute; right: 1.25rem; bottom: 1.25rem; margin: 0; text-align: right; max-width: 34%; }
+.st-key-herophoto .trust .t { justify-content: flex-end; color: rgba(255,255,255,.85); }
+.st-key-herophoto .trust .row { flex-direction: column; align-items: flex-end; gap: .1rem; margin-top: .35rem;
+  font-size: 1.05rem; line-height: 1.25; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
 @media (max-width: 1100px) {
   .st-key-herophoto .trust { position: static; max-width: none; text-align: center; margin-top: 1rem; }
-  .st-key-herophoto .trust .row { justify-content: center; }
+  .st-key-herophoto .trust .t { justify-content: center; }
+  .st-key-herophoto .trust .row { flex-direction: row; justify-content: center; align-items: center; gap: .4rem .5rem; }
 }
 .st-key-cta_home button, .st-key-cta_hoa button { padding: .9rem 2rem !important; min-height: 3.4rem; }
 .st-key-cta_home button p, .st-key-cta_hoa button p { font-size: 1.15rem !important; }
