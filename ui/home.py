@@ -56,6 +56,7 @@ HOME_CSS = """<style>
 .hero-title em { font-style: normal !important; color: #2E5A43 !important; }
 .hero-sub { font-size: 1.2rem !important; line-height: 1.6 !important; color: #4E5348 !important; text-align: center; max-width: 60rem; margin: 1.4rem auto .4rem !important; }
 .st-key-herophoto { position: relative; min-height: 460px !important; }
+.st-key-herophoto [data-testid="stElementContainer"] { position: static !important; }
 .st-key-herophoto .trust { position: absolute; right: 1.25rem; bottom: 1.25rem; margin: 0; text-align: right; max-width: 34%; }
 .st-key-herophoto .trust .t { justify-content: flex-end; color: rgba(255,255,255,.85); }
 .st-key-herophoto .trust .row { flex-direction: column; align-items: flex-end; gap: .1rem; margin-top: .35rem;
