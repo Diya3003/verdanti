@@ -43,7 +43,7 @@ TRUST = ('<div class="trust"><div class="t">' + SHIELD + 'Complies with</div><di
 HOME_CSS = """<style>
 .aud-banner { background: #2E5A43; color: #F4F1EA !important; text-align: center; font-size: 1.25rem; font-weight: 600; letter-spacing: .01em; padding: .5rem 1rem; border-radius: 12px; margin: 0 0 1.6rem; }
 .trust .t { display: flex; align-items: center; justify-content: center; gap: .45rem; }
-.trust .shield { width: 1.7rem; height: 1.7rem; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.trust .shield { width: 2.2rem; height: 2.2rem; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
 .photo-credit { position: absolute; left: 1.25rem; right: auto; bottom: 1.25rem; margin: 0; width: max-content;
   font-size: .82rem; font-style: italic; color: #fff; background: rgba(0,0,0,.45); padding: 3px 10px; border-radius: 99px; }
 @media (max-width: 1100px) { .photo-credit { position: static; text-align: left; margin-top: .6rem; } }
@@ -56,7 +56,7 @@ HOME_CSS = """<style>
 .st-key-herophoto { position: relative; min-height: 460px !important; }
 .st-key-herophoto [data-testid="stElementContainer"] { position: static !important; }
 .st-key-herophoto .trust { position: absolute; right: 1.25rem; bottom: 1.25rem; margin: 0; text-align: right; max-width: 34%; }
-.st-key-herophoto .trust .t { justify-content: flex-end; color: rgba(255,255,255,.85); }
+.st-key-herophoto .trust .t { justify-content: flex-end; color: rgba(255,255,255,.92); font-size: .88rem !important; }
 .st-key-herophoto .trust .row { flex-direction: column; align-items: flex-end; gap: .1rem; margin-top: .35rem;
   font-size: 1.05rem; line-height: 1.25; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
 @media (max-width: 1100px) {
