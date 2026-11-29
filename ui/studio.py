@@ -128,11 +128,13 @@ def add_area_form():
                 st.error("Couldn't read that image. Try a JPG or PNG, or a screenshot of the photo."); return
             img.thumbnail((1600, 1600))
             lawn, method = Image.new("L", img.size, 0), "you"
+            aid = uuid.uuid4().hex[:8]
             st.session_state["areas"].append({
-                "id": uuid.uuid4().hex[:8], "name": name or f"Lawn area {len(st.session_state['areas']) + 1}",
+                "id": aid, "name": name or f"Lawn area {len(st.session_state['areas']) + 1}",
                 "sqft": int(sqft), "sun": sun, "criteria": goals, "photo": img,
                 "lawn": lawn, "auto_lawn": lawn.copy(), "method": method,
                 "pts": [], "mode": "Add", "result": None})
+            st.session_state["focus_area"] = aid
             st.rerun()
 
 
