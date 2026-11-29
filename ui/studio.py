@@ -37,11 +37,20 @@ def property_setup():
     _, city = state.settings()
     who = "hoa" if ptype == "HOA" else "home"
     cap, b = rebate_cap(city, who), boost(city, who)
-    extra = f'{city} pays extra: {b["amount"]}, up to ${cap:,}.' if b else \
-        f'Valley Water rebate: ${C.REBATE_PER_SQFT:.0f}+/sq ft, up to ${cap:,}.'
+    extra = "" if b else f'Valley Water rebate: ${C.REBATE_PER_SQFT:.0f}+/sq ft, up to ${cap:,}.'
     note = (f'<b>AB 1572:</b> stop watering decorative lawn by <b>{ab["deadline"]:%b %d, %Y}</b> '
             f'({ab["days_left"]:,} days). {extra}' if ab else extra)
-    c3.markdown(f'<p class="muted" style="margin-bottom:.6rem">{note}</p>', unsafe_allow_html=True)
+    if note:
+        c3.markdown(f'<p class="muted" style="margin-bottom:.6rem">{note}</p>', unsafe_allow_html=True)
+    if b:
+        rate = b["amount"].replace(" / ", " per ")
+        rate = rate[0].lower() + rate[1:]
+        tip = (f'{city} adds money on top of Valley Water\'s rebate. '
+               f'{"Homeowners" if who == "home" else "HOAs"} here can get {rate}, up to ${cap:,} per property.')
+        st.markdown('<div style="background:#FBF6E6;border-left:3px solid #D4AF37;border-radius:8px;'
+                    'padding:.6rem .95rem;margin:.2rem 0 .6rem;font-size:.95rem;color:#1D2A22">'
+                    '<span style="color:#B8902F;margin-right:.45rem">✦</span><b>Pro tip:</b> '
+                    + tip.replace("$", "\\$") + '</div>', unsafe_allow_html=True)
     hoa = ptype == "HOA"
     st.markdown('<div style="height:.4rem"></div>', unsafe_allow_html=True)
     choice = st.radio("Select your plant palette (the only plants the designer may use)",
