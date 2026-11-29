@@ -203,6 +203,22 @@ def webinar():
             except Exception:
                 st.error("Sorry, we couldn't sign you up right now. Please try again later.")
 
+# ───────────────────────────── link to us ────────────────────────────────────
+SITE_URL = "https://verdantiai.streamlit.app"
+
+
+def link_to_us():
+    st.markdown('<div style="margin-top:2.6rem"><span style="display:inline-block;background:#FFF200;color:#D40000;'
+                'font-family:\'Courier New\',monospace;font-weight:800;font-size:.85rem;letter-spacing:.06em;'
+                'padding:2px 8px;transform:rotate(-3deg);border:1px dashed #D40000">NEW!!</span></div>'
+                '<div class="section-title" style="margin-top:.5rem">Link to us</div>'
+                '<p class="lead" style="margin-bottom:.6rem">Found this helpful? Feel free to link to our site using '
+                'the snippet below. No sign-up needed.</p>', unsafe_allow_html=True)
+    st.markdown("**Suggested link text:** verdanti.ai: Replace your lawn with a water-wise garden")
+    st.markdown("**Copy-and-paste HTML** (click the icon in the corner to copy):")
+    st.code(f'<a href="{SITE_URL}">verdanti.ai: Replace your lawn with a water-wise garden</a>', language="html")
+    st.caption("Linked to us? Feel free to say hi at hello.verdantiai@gmail.com. Totally optional.")
+
 FAQS = [
     ("When do I need to apply for the Valley Water rebate?",
      "Before you remove any lawn. Valley Water requires an application and a pre-inspection first. Projects started early don't "
@@ -254,6 +270,7 @@ def render():
     for_hoas()
     webinar()
     faqs()
+    link_to_us()
     with st.container(key="floatcta"):
         st.button("Design my lawn  →", on_click=go, args=("studio",), key="floatbtn")
     theme.footer()
