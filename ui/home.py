@@ -33,8 +33,6 @@ def hero_photo():
 
 AUDIENCE = '<div class="aud-banner">For Homeowners and HOAs in Santa Clara County</div>'
 HEADLINE = '<h1 class="hero-title">Replace Your Lawn with a <em>Drought-Tolerant Garden</em></h1>'
-LEAD = ('<p class="hero-sub">Upload a photo of your lawn and see it transformed into a water-wise garden. '
-        'From there, see the rebates you qualify for and find local landscapers to bring it to life.</p>')
 SHIELD = ('<svg class="shield" viewBox="0 0 24 24" aria-hidden="true">'
           '<path d="M12 2 4 5v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V5z" fill="#2E5A43"/>'
           '<path d="m8.3 12.2 2.6 2.6 5-5.3" fill="none" stroke="#F4F1EA" stroke-width="2.2" '
@@ -118,11 +116,12 @@ def for_homeowners():
             st.button("Design my yard  →", type="primary", on_click=go_as, args=("studio", "Independent homeowner"), key="cta_home")
         with right:
             st.markdown(roadmap([
-                "verdanti.ai designs your garden and shows it on a photo of your yard",
-                "Apply for the Valley Water rebate before removing any lawn",
-                "Pass the pre-inspection, then finish within 90 days",
-                "Plant it yourself or hire a landscaper, using the verdanti.ai plan",
-                "Get your rebate check after the final inspection",
+                "<b>UPLOAD</b> a photo of your lawn and mark the grass you want to replace",
+                "<b>SELECT</b> a transformation proposal you like, or press Redesign for a new one",
+                "<b>APPLY</b> for the Valley Water rebate before removing any lawn",
+                "<b>PASS</b> the pre-inspection, then finish within 90 days",
+                "<b>PLANT</b> it yourself or hire a landscaper, using your verdanti.ai design plan",
+                "<b>GET</b> your rebate check after the final inspection",
             ]), unsafe_allow_html=True)
 
 
@@ -142,11 +141,12 @@ def for_hoas():
             st.button("Plan our common areas  →", type="primary", on_click=go_as, args=("studio", "HOA"), key="cta_hoa")
         with right:
             st.markdown(roadmap([
-                "verdanti.ai designs every common-area lawn using your approved plant list",
-                "The board reviews the designs and votes",
-                "Apply for the Valley Water rebate and pass the pre-inspection",
-                "Collect landscaper bids with the verdanti.ai plan",
-                "Phased installation before 2029",
+                "<b>UPLOAD</b> a photo of each common-area lawn and your approved plant list",
+                "<b>SELECT</b> a transformation proposal for each area",
+                "<b>SHARE</b> the proposals with the board to review and vote",
+                "<b>APPLY</b> for the Valley Water rebate and pass the pre-inspection",
+                "<b>COLLECT</b> landscaper bids with your verdanti.ai design plan",
+                "<b>INSTALL</b> in phases before 2029",
             ], dark=True), unsafe_allow_html=True)
 
 
@@ -188,7 +188,6 @@ def render():
     st.markdown(HEADLINE, unsafe_allow_html=True)
     photo = hero_photo()
     photo_hero(photo) if photo else dark_hero()
-    st.markdown(LEAD, unsafe_allow_html=True)
     pairs = gallery_pairs()
     if len(pairs) > 1:
         st.markdown('<div class="section-title">Real yards, redesigned</div>', unsafe_allow_html=True)
