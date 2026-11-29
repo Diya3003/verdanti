@@ -200,10 +200,10 @@ def privacy():
     contact = os.getenv("APP_CONTACT", "").strip()
     st.markdown('<h1 style="margin-top:0">Privacy</h1>', unsafe_allow_html=True)
     st.markdown("""
-verdanti.ai has no accounts and never asks for your name, email or address. This page explains what the app
+verdanti.ai has no accounts and never asks for your name, email or address. This page explains what the site
 does with what you give it.
 
-**What you give the app**
+**What you give the site**
 - The photos you upload, the lawn area you outline, and the details you type (area name, size, sun, goals).
 - Your residence type and city, used to look up rebates.
 - If you upload one, your HOA's plant list.
@@ -211,7 +211,7 @@ does with what you give it.
 **Where it is saved**
 - Your project saves automatically to a private link (shown on *My designs*) so you can come back to it.
 - Anyone who has that link can open the project, so share it only with people you choose.
-- Projects are stored on the app's server or its database host. Delete a project anytime on *My designs*:
+- Projects are stored on the website's server or its database host. Delete a project anytime on *My designs*:
   that permanently removes its photos and designs.
 
 **AI processing**
@@ -219,24 +219,24 @@ does with what you give it.
 - OpenAI does not use API data to train its models. It keeps API data for up to 30 days to monitor for
   abuse, then deletes it, unless the law requires keeping it longer.
 
-**What the app does not do**
+**What the site does not do**
 - No selling or sharing of your information, and no ads.
-- No analytics or tracking added by this app. The hosting service may keep standard server logs
-  (such as IP addresses), like any website.
+- No analytics or tracking added by this site. The hosting service may keep standard server logs
+  (such as IP addresses), like any other website.
 
 **Tips**
 - Use photos of the yard itself. Avoid people, license plates and house numbers where you can.
 """)
     if contact:
         st.markdown(f"**Questions?** Contact {contact}.")
-    st.caption("Last updated October 24, 2026.")
+    st.caption("Last updated November 29, 2026.")
     theme.footer()
 
 
 def about():
     st.markdown('<h1 style="margin-top:0">AI that designs, code that checks</h1>'
                 '<p class="lead">AI is good at seeing and designing, and unreliable at rules and arithmetic. '
-                'So every number and every rule in this app is enforced by code, the AI never computes '
+                'So every number and every rule in this website is enforced by code, the AI never computes '
                 'money or water.</p>', unsafe_allow_html=True)
     stages = [("Lawn detection", "Computer vision finds grass by color and texture, refined with GrabCut; an AI outline rescues dry lawns. You can add or erase."),
               ("Site analysis", "A vision model lists what it literally sees before judging sun, trees, soil and constraints, to prevent made-up details."),
