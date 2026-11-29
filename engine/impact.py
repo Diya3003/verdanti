@@ -15,6 +15,9 @@ def gallons(sqft: float, kc: float, eff: float, city: str) -> float:
     return eto * kc * sqft * 0.62 / eff
 
 
+PLANTS_PER_FLAT = 50          # groundcover flats hold about 40-60 cuttings; Valley Water lists some plants per flat
+
+
 def evaluate_design(design: dict, palette: list, zone_sqft: float, city: str,
                     property_type: str) -> dict:
     """Score a design: plant coverage, rebate eligibility, water and $ savings."""
@@ -30,7 +33,10 @@ def evaluate_design(design: dict, palette: list, zone_sqft: float, city: str,
             qual_cov += cov
         if p.get("water") == "moderate":
             mod_cov += cov
-        rows.append({**item, "common": p["common"], "coverage_each": cov_each,
+        per_flat = "(per flat)" in p["common"].lower()
+        rows.append({**item, "common": p["common"].replace(" (Per Flat)", "").replace(" (per flat)", ""),
+                     "plants": item["count"] * PLANTS_PER_FLAT if per_flat else item["count"],
+                     "flats": item["count"] if per_flat else None, "coverage_each": cov_each,
                      "coverage_total": cov, "rebate_status": p["rebate_status"],
                      "native_ca": p["native_ca"], "water": p.get("water", "low")})
 
@@ -45,7 +51,7 @@ def evaluate_design(design: dict, palette: list, zone_sqft: float, city: str,
 
     return {
         "rows": rows,
-        "plant_count": sum(r["count"] for r in rows),
+        "plant_count": sum(r["plants"] for r in rows),
         "coverage_pct": total_cov / zone_sqft if zone_sqft else 0,
         "qualifying_coverage_pct": qual_pct,
         "rebate_eligible": eligible,
@@ -54,7 +60,7 @@ def evaluate_design(design: dict, palette: list, zone_sqft: float, city: str,
         "gallons_after": after,
         "gallons_saved": before - after,
         "pct_saved": (before - after) / before if before else 0,
-        "native_count": sum(r["count"] for r in rows if r["native_ca"]),
+        "native_count": sum(r["plants"] for r in rows if r["native_ca"]),
     }
 
 
