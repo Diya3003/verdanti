@@ -211,11 +211,12 @@ def link_to_us():
     st.markdown('<div style="margin-top:2.6rem"><span style="background:#FFF200;color:#D40000;'
                 'font-family:\'Courier New\',monospace;font-weight:800;font-size:.85rem;letter-spacing:.06em;'
                 'padding:1px 4px">NEW!!</span></div>'
-                '<div class="section-title" style="margin-top:.5rem">Link to us</div>'
-                '<p class="lead" style="margin-bottom:.6rem">Found this helpful? Feel free to link to our site using '
-                'the snippet below. No sign-up needed.</p>', unsafe_allow_html=True)
-    st.markdown("**Suggested link text:** verdanti.ai: Replace your lawn with a water-wise garden")
-    st.markdown("**Copy-and-paste HTML** (click the icon in the corner to copy):")
+                '<div class="section-title" style="margin-top:.5rem">Share or link to us</div>'
+                '<p class="lead" style="margin-bottom:.6rem">Know a neighbor, HOA or garden club that could use this? '
+                'Share the link in a newsletter, email or Nextdoor post. No sign-up needed.</p>', unsafe_allow_html=True)
+    st.markdown("**Link to share** (click the icon in the corner to copy):")
+    st.code(SITE_URL, language=None)
+    st.markdown("**Have a website?** Copy this code to add a link:")
     st.code(f'<a href="{SITE_URL}">verdanti.ai: Replace your lawn with a water-wise garden</a>', language="html")
 
 FAQS = [
