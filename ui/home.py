@@ -35,11 +35,17 @@ AUDIENCE = '<div class="aud-banner">For Homeowners and HOAs in Santa Clara Count
 HEADLINE = '<h1 class="hero-title">Replace Your Lawn with a <em>Drought-Tolerant Garden</em></h1>'
 LEAD = ('<p class="hero-sub">Upload a photo of your lawn and see it transformed into a water-wise garden. '
         'From there, see the rebates you qualify for and find local landscapers to bring it to life.</p>')
-TRUST = ('<div class="trust"><div class="t">Complies with</div><div class="row">'
+SHIELD = ('<svg class="shield" viewBox="0 0 24 24" aria-hidden="true">'
+          '<path d="M12 2 4 5v6c0 5.2 3.4 9.6 8 11 4.6-1.4 8-5.8 8-11V5z" fill="#2E5A43"/>'
+          '<path d="m8.3 12.2 2.6 2.6 5-5.3" fill="none" stroke="#F4F1EA" stroke-width="2.2" '
+          'stroke-linecap="round" stroke-linejoin="round"/></svg>')
+TRUST = ('<div class="trust"><div class="t">' + SHIELD + 'Complies with</div><div class="row">'
          '<span>Valley Water Rebate Program</span><span>California MWELO</span>'
          '<span>AB 1572</span><span>CIMIS climate data</span></div></div>')
 HOME_CSS = """<style>
 .aud-banner { background: #2E5A43; color: #F4F1EA !important; text-align: center; font-size: 1.25rem; font-weight: 600; letter-spacing: .01em; padding: .5rem 1rem; border-radius: 12px; margin: 0 0 1.6rem; }
+.trust .t { display: inline-flex; align-items: center; gap: .5rem; }
+.trust .shield { width: 1.7rem; height: 1.7rem; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
 .roadmap .rm-t { font-family: 'Inter', system-ui, sans-serif !important; font-size: 1.2rem !important; line-height: 1.5 !important; }
 .countdown { font-size: 1.05rem !important; }
 .hero-title { font-size: clamp(1.8rem, 3vw, 2.7rem) !important; font-weight: 600 !important; line-height: 1.1 !important; text-align: center; color: #1D2A22 !important; margin: 0 0 1.4rem !important; padding: 0 !important; }
