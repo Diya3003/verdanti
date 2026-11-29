@@ -46,6 +46,7 @@ HOME_CSS = """<style>
 .aud-banner { background: #2E5A43; color: #F4F1EA !important; text-align: center; font-size: 1.25rem; font-weight: 600; letter-spacing: .01em; padding: .5rem 1rem; border-radius: 12px; margin: 0 0 1.6rem; }
 .trust .t { display: flex; align-items: center; justify-content: center; gap: .45rem; }
 .trust .shield { width: 1.7rem; height: 1.7rem; flex: none; filter: drop-shadow(0 1px 1px rgba(0,0,0,.25)); }
+.photo-credit { font-size: .78rem; color: #8A8676; text-align: right; margin: .35rem .2rem 0; font-style: italic; }
 .roadmap .rm-t { font-family: 'Inter', system-ui, sans-serif !important; font-size: 1.2rem !important; line-height: 1.5 !important; }
 .countdown { font-size: 1.05rem !important; }
 .hero-title { font-size: clamp(1.8rem, 3vw, 2.7rem) !important; font-weight: 600 !important; line-height: 1.1 !important; text-align: center; color: #1D2A22 !important; margin: 0 0 1.4rem !important; padding: 0 !important; }
@@ -74,7 +75,9 @@ def photo_hero(path):
                 f"rgba(0,0,0,.55)), url('data:image/jpeg;base64,{theme.img_b64(img, 80)}'); }}</style>",
                 unsafe_allow_html=True)
     with st.container(key="herophoto"):
-        st.markdown(TRUST, unsafe_allow_html=True)
+    st.markdown(TRUST, unsafe_allow_html=True)
+    st.markdown('<div class="photo-credit">verdanti.ai AI-generated landscape design · '
+                'The Lakes HOA, Mountain View</div>', unsafe_allow_html=True)
 
 
 def dark_hero():
