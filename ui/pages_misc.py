@@ -200,8 +200,8 @@ def privacy():
     contact = os.getenv("APP_CONTACT", "").strip()
     st.markdown('<h1 style="margin-top:0">Privacy</h1>', unsafe_allow_html=True)
     st.markdown("""
-verdanti.ai has no accounts and never asks for your name, email or address. This page explains what the site
-does with what you give it.
+verdanti.ai has no accounts. It does not collect your name, email address or physical address, except as
+described under *Webinar sign-up* below. This page explains what the site does with what you give it.
 
 **What you give the site**
 - The photos you upload, the lawn area you outline, and the details you type (area name, size, sun, goals).
@@ -218,6 +218,12 @@ does with what you give it.
 - To create a design, your photo and details are sent to OpenAI's API.
 - OpenAI does not use API data to train its models. It keeps API data for up to 30 days to monitor for
   abuse, then deletes it, unless the law requires keeping it longer.
+
+**Webinar sign-up**
+- Signing up for the webinar is optional. If you sign up, you provide your first name and email address
+  and consent to their use solely to confirm your registration and send webinar invitations and related updates.
+- This information is kept in the project's email account and is not sold, rented or shared with third parties.
+- To have your information removed, email hello.verdantiai@gmail.com and it will be deleted.
 
 **What the site does not do**
 - No selling or sharing of your information, and no ads.
