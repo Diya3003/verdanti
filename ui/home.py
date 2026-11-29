@@ -173,9 +173,8 @@ def _send_webinar_email(first, email):
     msg["To"] = email
     msg["Bcc"] = sender                      # every sign-up also lands in your inbox
     msg.set_content(f"Hi {first},\n\n"
-                    "Thanks for signing up for the Verdanti AI webinar. I'm Diya, a Girl Scout building "
-                    "Verdanti AI for my Gold Award to help Santa Clara County homeowners and HOAs replace "
-                    "lawns with water-wise gardens. I'll send you an invite once the webinar date is set.\n\n"
+                    "Thanks for signing up for the Verdanti AI webinar. I'll send you an invite "
+                    "once the webinar date is set.\n\n"
                     "Best,\nDiya\n"
                     "Verdanti AI, a Girl Scout Gold Award Project\n")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=20) as s:
