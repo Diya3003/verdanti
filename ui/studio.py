@@ -43,35 +43,31 @@ def property_setup():
             f'({ab["days_left"]:,} days). {extra}' if ab else extra)
     c3.markdown(f'<p class="muted" style="margin-bottom:.6rem">{note}</p>', unsafe_allow_html=True)
     hoa = ptype == "HOA"
-    with st.expander(f"**Plant palette:** {ss['palette_name']}" + (" · upload your HOA's approved list here" if hoa else ""),
-                     expanded=False):
-        c1, c2 = st.columns(2, gap="large")
-        with c1:
-            st.markdown('<p class="muted">The designer may only use plants from this palette. The starter palette has '
-                        '75 plants that qualify for Valley Water rebates, tagged by sun exposure.</p>',
-                        unsafe_allow_html=True)
-        with c2:
-            choice = st.radio("Plant palette (the only plants the designer may use)",
-                              ["Valley Water starter palette (75 plants)", "Upload my approved plant list"])
-            if choice.startswith("Valley"):
-                if ss["palette_name"] != "Valley Water starter palette":
-                    ss["palette"], ss["palette_name"] = list(default_palette()), "Valley Water starter palette"
+    st.markdown('<div style="height:.4rem"></div>', unsafe_allow_html=True)
+    choice = st.radio("Select your plant palette (the only plants the designer may use)",
+                      ["Valley Water starter palette (75 plants)", "Upload my approved plant list"],
+                      index=1 if hoa and ss["palette_name"].startswith("Custom") else 0, horizontal=True)
+    if choice.startswith("Valley"):
+        if ss["palette_name"] != "Valley Water starter palette":
+            ss["palette"], ss["palette_name"] = list(default_palette()), "Valley Water starter palette"
+        st.caption("75 plants that qualify for Valley Water rebates, tagged by sun exposure.")
+    else:
+        tmpl = "Botanical name,Common name,Sun exposure\nSalvia clevelandii,Cleveland sage,Full Sun\nHeuchera maxima,Island alum root,Full Shade\n"
+        u1, u2 = st.columns([1, 3], gap="medium")
+        u1.download_button("Download template", tmpl, "palette_template.csv", use_container_width=True)
+        f = u2.file_uploader("Plant list (CSV or Excel)", type=["csv", "xlsx"], label_visibility="collapsed")
+        if f:
+            df = pd.read_csv(f) if f.name.endswith(".csv") else pd.read_excel(f)
+            pal, warn = custom_palette_from_table(df)
+            if pal:
+                ss["palette"], ss["palette_name"] = pal, f"Custom list ({f.name})"
+                n = {s: sum(p["rebate_status"] == s for p in pal) for s in ("exact", "genus", "none")}
+                st.success(f"{len(pal)} plants · {n['exact']} rebate-eligible · {n['genus']} verify cultivar · "
+                           f"{n['none']} not on the rebate list")
+                if warn:
+                    st.caption(" · ".join(warn[:6]) + (" …" if len(warn) > 6 else ""))
             else:
-                tmpl = "Botanical name,Common name,Sun exposure\nSalvia clevelandii,Cleveland sage,Full Sun\nHeuchera maxima,Island alum root,Full Shade\n"
-                st.download_button("Download template", tmpl, "palette_template.csv")
-                f = st.file_uploader("Plant list (CSV or Excel)", type=["csv", "xlsx"])
-                if f:
-                    df = pd.read_csv(f) if f.name.endswith(".csv") else pd.read_excel(f)
-                    pal, warn = custom_palette_from_table(df)
-                    if pal:
-                        ss["palette"], ss["palette_name"] = pal, f"Custom list ({f.name})"
-                        n = {s: sum(p["rebate_status"] == s for p in pal) for s in ("exact", "genus", "none")}
-                        st.success(f"{len(pal)} plants · {n['exact']} rebate-eligible · {n['genus']} verify cultivar · "
-                                   f"{n['none']} not on the rebate list")
-                        if warn:
-                            st.caption(" · ".join(warn[:6]) + (" …" if len(warn) > 6 else ""))
-                    else:
-                        st.error(warn[0] if warn else "Couldn't read that file.")
+                st.error(warn[0] if warn else "Couldn't read that file.")
 
 
 # ───────────────────────────── access ────────────────────────────────────────
@@ -240,7 +236,7 @@ def design_progress(ar):
     with st.status(f"Designing your garden… {secs // 60}:{secs % 60:02d}", expanded=True):
         for line in job["log"]:
             st.write(line)
-    st.caption("You can keep using the app. The design keeps going and will be here when it's done.")
+    st.caption("You can keep using the site. The design keeps going and will be here when it's done.")
 
 
 # ───────────────────────────── results ───────────────────────────────────────
