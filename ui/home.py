@@ -209,8 +209,8 @@ SITE_URL = "https://verdantiai.streamlit.app"
 
 def link_to_us():
     st.markdown('<div style="margin-top:2.6rem"><span style="background:#FFF200;color:#D40000;'
-                'font-family:\'Courier New\',monospace;font-weight:800;font-size:.85rem;letter-spacing:.06em;'
-                'padding:1px 4px">NEW!!</span></div>'
+                'font-family:\'Courier New\',monospace;font-weight:800;font-size:1.1rem;letter-spacing:.06em;'
+                'padding:2px 6px">NEW!!</span></div>'
                 '<div class="section-title" style="margin-top:.5rem">Share or link to us</div>'
                 '<p class="lead" style="margin-bottom:.6rem">Know a neighbor, HOA or garden club that could use this? '
                 'Share the link in a newsletter, email or Nextdoor post. No sign-up needed.</p>', unsafe_allow_html=True)
