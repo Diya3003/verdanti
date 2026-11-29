@@ -50,7 +50,7 @@ def property_setup():
         st.markdown('<div style="background:#FBF6E6;border-left:3px solid #D4AF37;border-radius:8px;'
                     'padding:.6rem .95rem;margin:.2rem 0 .6rem;font-size:.95rem;color:#1D2A22">'
                     '<span style="color:#B8902F;margin-right:.45rem">✦</span><b>Pro tip:</b> '
-                    + tip.replace("$", "\\$") + '</div>', unsafe_allow_html=True)
+                    + tip.replace("$", "&#36;") + '</div>', unsafe_allow_html=True)
     hoa = ptype == "HOA"
     st.markdown('<div style="height:.4rem"></div>', unsafe_allow_html=True)
     choice = st.radio("Select your plant palette (the only plants the designer may use)",
