@@ -150,6 +150,60 @@ def for_hoas():
             ], dark=True), unsafe_allow_html=True)
 
 
+# ───────────────────────────── webinar sign-up ───────────────────────────────
+def _secret(k):
+    import os
+    try:
+        if k in st.secrets:
+            return str(st.secrets[k]).strip()
+    except Exception:
+        pass
+    return os.getenv(k, "").strip()
+
+
+def _send_webinar_email(first, email):
+    import smtplib, ssl
+    from email.message import EmailMessage
+    sender, pw = _secret("WEBINAR_GMAIL"), _secret("WEBINAR_GMAIL_APP_PASSWORD")
+    if not sender or not pw:
+        raise RuntimeError("not configured")
+    msg = EmailMessage()
+    msg["Subject"] = "You're signed up for the verdanti.ai webinar"
+    msg["From"] = f"verdanti.ai <{sender}>"
+    msg["To"] = email
+    msg["Bcc"] = sender                      # every sign-up also lands in your inbox
+    msg.set_content(f"Hi {first},\n\n"
+                    "Thanks for signing up for the verdanti.ai webinar. I'll send you an invite "
+                    "once the webinar date is set.\n\n"
+                    "Best,\nDiya\n\n"
+                    "verdanti.ai · A Girl Scout Gold Award Project\n"
+                    "https://verdantiai.streamlit.app\n")
+    with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ssl.create_default_context(), timeout=20) as s:
+        s.login(sender, pw.replace(" ", ""))
+        s.send_message(msg)
+
+
+def webinar():
+    import re
+    st.markdown('<div class="section-title">Sign up for our upcoming webinar</div>', unsafe_allow_html=True)
+    with st.form("webinar", clear_on_submit=True, border=False):
+        a, b, c = st.columns([1, 1.4, .6], gap="small", vertical_alignment="bottom")
+        first = a.text_input("First name", max_chars=60)
+        email = b.text_input("Email", max_chars=120)
+        sent = c.form_submit_button("Submit", type="primary", use_container_width=True)
+    if sent:
+        first = " ".join(first.split())
+        email = email.strip()
+        if not first or not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            st.error("Please enter your first name and a valid email.")
+        else:
+            try:
+                _send_webinar_email(first, email)
+                st.success(f"Thanks, {first}! Check your inbox for a confirmation. "
+                           "We'll send the invite once the date is set.")
+            except Exception:
+                st.error("Sorry, we couldn't sign you up right now. Please try again later.")
+
 FAQS = [
     ("When do I need to apply for the Valley Water rebate?",
      "Before you remove any lawn. Valley Water requires an application and a pre-inspection first. Projects started early don't "
@@ -199,6 +253,7 @@ def render():
     for_homeowners()
     st.markdown('<div style="height:2.4rem"></div>', unsafe_allow_html=True)
     for_hoas()
+    webinar()
     faqs()
     with st.container(key="floatcta"):
         st.button("Design my lawn  →", on_click=go, args=("studio",), key="floatbtn")
