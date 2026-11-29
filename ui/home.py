@@ -217,7 +217,6 @@ def link_to_us():
     st.markdown("**Suggested link text:** verdanti.ai: Replace your lawn with a water-wise garden")
     st.markdown("**Copy-and-paste HTML** (click the icon in the corner to copy):")
     st.code(f'<a href="{SITE_URL}">verdanti.ai: Replace your lawn with a water-wise garden</a>', language="html")
-    st.caption("Linked to us? Feel free to say hi at hello.verdantiai@gmail.com. Totally optional.")
 
 FAQS = [
     ("When do I need to apply for the Valley Water rebate?",
