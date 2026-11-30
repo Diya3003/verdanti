@@ -199,14 +199,16 @@ def _design_worker(job, ar, zone, palette, project):
                 pass                   # the page's own autosave will retry
     import os, httpx, hashlib
     url = os.getenv("DESIGN_LOG_URL")
+    print("DESIGN LOG: url set =", bool(url), flush=True)
     if url:
         try:
             pid = project.get("pid") or ""
             anon_id = hashlib.sha256(("verdanti-" + pid).encode()).hexdigest()[:12]   # can't be turned back into a link
-            httpx.post(url, json={"project_id": anon_id, "property_type": zone["property_type"],
-                                  "city": project["settings"].get("city")}, timeout=10)
-        except Exception:
-            pass                       # counting must never break a design
+            r = httpx.post(url, json={"project_id": anon_id, "property_type": zone["property_type"],
+                                      "city": project["settings"].get("city")}, timeout=10)
+            print("DESIGN LOG: status", r.status_code, r.headers.get("location", "")[:80], flush=True)
+        except Exception as ex:
+            print("DESIGN LOG: error", repr(ex), flush=True)       # counting must never break a design
     say("Your design is ready.")
 
 
