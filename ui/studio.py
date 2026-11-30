@@ -197,11 +197,13 @@ def _design_worker(job, ar, zone, palette, project):
                 store.save_project(project["pid"], project["settings"], project["areas"], project["saved_ids"])
             except Exception:
                 pass                   # the page's own autosave will retry
-    import os, httpx
+    import os, httpx, hashlib
     url = os.getenv("DESIGN_LOG_URL")
     if url:
         try:
-            httpx.post(url, json={"project_id": project.get("pid"), "property_type": zone["property_type"],
+            pid = project.get("pid") or ""
+            anon_id = hashlib.sha256(("verdanti-" + pid).encode()).hexdigest()[:12]   # can't be turned back into a link
+            httpx.post(url, json={"project_id": anon_id, "property_type": zone["property_type"],
                                   "city": project["settings"].get("city")}, timeout=10)
         except Exception:
             pass                       # counting must never break a design
