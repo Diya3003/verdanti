@@ -17,7 +17,8 @@ try:
 except ImportError:
     pass
 for k in ("OPENAI_API_KEY", "APP_PASSCODE", "OPENAI_TEXT_MODEL", "OPENAI_IMAGE_MODEL",
-          "SESSION_DESIGN_LIMIT", "DAILY_DESIGN_LIMIT", "SUPABASE_URL", "SUPABASE_KEY", "STORE_DIR"):
+          "SESSION_DESIGN_LIMIT", "DAILY_DESIGN_LIMIT", "SUPABASE_URL", "SUPABASE_KEY", "STORE_DIR",
+          "DESIGN_LOG_URL"):
     try:
         if k in st.secrets and not os.getenv(k):
             os.environ[k] = str(st.secrets[k])
