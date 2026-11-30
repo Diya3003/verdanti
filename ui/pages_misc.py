@@ -220,7 +220,7 @@ described under *Webinar sign-up* below. This page explains what the site does w
   abuse, then deletes it, unless the law requires keeping it longer.
 
 **Design count**
-- When a design finishes, the site records an anonymous entry: the time, your project's random ID,
+- When a design finishes, the site records an anonymous entry: the time, a scrambled code (so designs from the same project can be counted together, but the code can't be used to open your project),
   your residence type (homeowner or HOA) and city.
 - No photos, names, email addresses, street addresses or IP addresses are included.
 - This is used only to count how many designs are made and how many homeowners and HOAs use the site,
