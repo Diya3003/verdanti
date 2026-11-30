@@ -197,18 +197,18 @@ def _design_worker(job, ar, zone, palette, project):
                 store.save_project(project["pid"], project["settings"], project["areas"], project["saved_ids"])
             except Exception:
                 pass                   # the page's own autosave will retry
-    import os, httpx, hashlib
-    url = os.getenv("DESIGN_LOG_URL")
-    print("DESIGN LOG: url set =", bool(url), flush=True)
-    if url:
-        try:
+    try:
+        import os, json, hashlib, urllib.request
+        url = os.getenv("DESIGN_LOG_URL")
+        if url:
             pid = project.get("pid") or ""
             anon_id = hashlib.sha256(("verdanti-" + pid).encode()).hexdigest()[:12]   # can't be turned back into a link
-            r = httpx.post(url, json={"project_id": anon_id, "property_type": zone["property_type"],
-                                      "city": project["settings"].get("city")}, timeout=10)
-            print("DESIGN LOG: status", r.status_code, r.headers.get("location", "")[:80], flush=True)
-        except Exception as ex:
-            print("DESIGN LOG: error", repr(ex), flush=True)       # counting must never break a design
+            body = json.dumps({"project_id": anon_id, "property_type": zone["property_type"],
+                               "city": project["settings"].get("city")}).encode()
+            req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json"})
+            urllib.request.urlopen(req, timeout=10)
+    except Exception as ex:
+        print("DESIGN LOG error:", repr(ex), flush=True)   # counting must never break a design
     say("Your design is ready.")
 
 
