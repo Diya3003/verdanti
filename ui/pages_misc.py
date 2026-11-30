@@ -219,6 +219,13 @@ described under *Webinar sign-up* below. This page explains what the site does w
 - OpenAI does not use API data to train its models. It keeps API data for up to 30 days to monitor for
   abuse, then deletes it, unless the law requires keeping it longer.
 
+**Design count**
+- When a design finishes, the site records an anonymous entry: the time, your project's random ID,
+  your residence type (homeowner or HOA) and city.
+- No photos, names, email addresses, street addresses or IP addresses are included.
+- This is used only to count how many designs are made and how many homeowners and HOAs use the site,
+  and is kept privately by the project.
+
 **Webinar sign-up**
 - Signing up for the webinar is optional. If you sign up, you provide your first name and email address
   and consent to their use solely to confirm your registration and send webinar invitations and related updates.
@@ -227,15 +234,15 @@ described under *Webinar sign-up* below. This page explains what the site does w
 
 **What the site does not do**
 - No selling or sharing of your information, and no ads.
-- No analytics or tracking added by this site. The hosting service may keep standard server logs
-  (such as IP addresses), like any other website.
+- No analytics or tracking added by this site, other than the anonymous design count above. The hosting
+  service may keep standard server logs (such as IP addresses), like any other website.
 
 **Tips**
 - Use photos of the yard itself. Avoid people, license plates and house numbers where you can.
 """)
     if contact:
         st.markdown(f"**Questions?** Contact {contact}.")
-    st.caption("Last updated November 29, 2026.")
+    st.caption("Last updated November 30, 2026.")
     theme.footer()
 
 
