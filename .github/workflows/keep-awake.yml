@@ -1,0 +1,55 @@
+name: Keep site awake
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  visit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install browser
+        run: |
+          pip install playwright
+          playwright install --with-deps chromium
+      - name: Visit site and wake it if asleep
+        shell: python
+        run: |
+          import os, time
+          from playwright.sync_api import sync_playwright
+
+          URL = os.environ.get("SITE_URL", "https://verdantiai.streamlit.app/")
+
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page()
+              page.goto(URL, wait_until="domcontentloaded", timeout=90000)
+
+              clicked = False
+              loaded = False
+              deadline = time.time() + 300
+              while time.time() < deadline:
+                  wake = page.get_by_role("button", name="get this app back up")
+                  if not clicked and wake.count() > 0:
+                      print("Site was asleep. Clicking the wake-up button.")
+                      wake.first.click()
+                      clicked = True
+                  if any(
+                      len(text.strip()) > 20
+                      for f in page.frames
+                      for text in f.locator('[data-testid="stMain"]').all_inner_texts()
+                  ):
+                      loaded = True
+                      break
+                  page.wait_for_timeout(3000)
+
+              if not loaded:
+                  raise SystemExit("Site did not load within 5 minutes.")
+
+              page.wait_for_timeout(30000)
+              print("Site is awake.")
+              browser.close()
